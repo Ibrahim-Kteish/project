@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { listFavourites, addFavourite, removeFavourite } from "../controllers/favourites.js";
+import { requireAuth } from "../middleware/requireAuth.js";
+import { validateBody, validateParams } from "../validation/validate.js";
+import { createSchema, removeParams } from "../validation/favourites.js";
+const router = Router();
+router.use(requireAuth);
+router.get('/', listFavourites);
+router.post('/', validateBody(createSchema), addFavourite);
+router.delete('/:recipeId', validateParams(removeParams, 404), removeFavourite);
+export default router;

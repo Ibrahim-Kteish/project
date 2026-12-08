@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { register, login, logout, me, changeOwnPassword } from "../controllers/auth.js";
+import { requireAuth } from "../middleware/requireAuth.js";
+import { validateBody } from "../validation/validate.js";
+import { registerSchema, loginSchema, passwordChangeSchema } from "../validation/auth.js";
+const router = Router();
+router.post('/register', validateBody(registerSchema), register);
+router.post('/login', validateBody(loginSchema), login);
+router.post('/logout', logout);
+router.get('/me', me);
+router.post('/password', requireAuth, validateBody(passwordChangeSchema), changeOwnPassword);
+export default router;

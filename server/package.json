@@ -1,0 +1,30 @@
+{
+  "name": "what-we-eating-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env --watch src/index.ts",
+    "validate:spoonacular": "node --env-file=.env scripts/validate-spoonacular.js",
+    "test": "node --env-file=.env.test --test --test-concurrency=1 tests/",
+    "typecheck": "tsc -p .",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.15.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.6",
+    "typescript": "~5.9.3"
+  }
+}

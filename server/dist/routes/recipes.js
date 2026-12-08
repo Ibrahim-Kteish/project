@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { discover, detail } from "../controllers/recipes.js";
+import { requireAuth } from "../middleware/requireAuth.js";
+import { validateParams } from "../validation/validate.js";
+import { detailParams } from "../validation/recipes.js";
+const router = Router();
+router.use(requireAuth);
+router.get('/discover', discover);
+router.get('/:id', validateParams(detailParams, 404), detail);
+export default router;

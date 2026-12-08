@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { getPreferences, updatePreferences } from "../controllers/preferences.js";
+import { requireAuth } from "../middleware/requireAuth.js";
+import { validateBody } from "../validation/validate.js";
+import { updateSchema } from "../validation/preferences.js";
+const router = Router();
+router.use(requireAuth);
+router.get('/', getPreferences);
+router.put('/', validateBody(updateSchema), updatePreferences);
+export default router;
